@@ -1,0 +1,42 @@
+relationship 50876d04-3e4b-50f1-98d4-6c4da0161abc
+	fromColumn: Loans.Book_ID
+	toColumn: Books.Book_ID
+
+relationship 883f9bc8-04a0-5d61-9a88-b8983acc875f
+	fromColumn: Loans.Member_ID
+	toColumn: Members.Member_ID
+
+relationship 90f92f46-0c4b-55a6-9acb-f8cc1069dd52
+	fromColumn: Loans.Branch_ID
+	toColumn: Branches.Branch_ID
+
+relationship a3af04f0-bbe6-5d1e-84cf-fe0b1a52ca23
+	fromColumn: Loans.Issue_Date
+	toColumn: Date.Date
+
+relationship 9c38d6dc-432f-5015-ab0c-166d180ee856
+	fromColumn: Fines.Loan_ID
+	toColumn: Loans.Loan_ID
+
+relationship 14c933b2-3726-55ab-a28c-718ac9abcf5d
+	fromColumn: Reservations.Book_ID
+	toColumn: Books.Book_ID
+
+relationship e99ec1a1-e9cb-5c94-b13d-84c3e39ce4d2
+	fromColumn: Reservations.Member_ID
+	toColumn: Members.Member_ID
+
+relationship c48bc4a2-dccd-59c8-aa61-6cc62e8f05d8
+	fromColumn: Reservations.Reservation_Date
+	toColumn: Date.Date
+
+relationship 80f7e2fa-233c-5e71-a695-c4573e19e779
+	isActive: false
+	fromColumn: Books.Branch_ID
+	toColumn: Branches.Branch_ID
+
+relationship 519533b8-2adb-56de-a997-6f222b352c15
+	isActive: false
+	fromColumn: Members.Branch_ID
+	toColumn: Branches.Branch_ID
+

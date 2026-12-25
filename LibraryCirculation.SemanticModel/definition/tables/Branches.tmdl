@@ -1,0 +1,57 @@
+table Branches
+	lineageTag: d2425b69-3485-4aaf-9723-c20e4d798bda
+
+	column Branch_ID
+		dataType: string
+		isKey
+		lineageTag: 5f77ea6f-4bda-41d0-b02d-a7b0a7a2bf98
+		summarizeBy: none
+		sourceColumn: Branch_ID
+
+	column Branch_Name
+		dataType: string
+		lineageTag: 31fd18bf-e6e3-45d9-8b2e-ef023674cfe8
+		summarizeBy: none
+		sourceColumn: Branch_Name
+
+	column City
+		dataType: string
+		lineageTag: 5573a5ad-0afb-4241-876c-fb005564146c
+		summarizeBy: none
+		sourceColumn: City
+
+	column Library_Type
+		dataType: string
+		lineageTag: a7b91049-163d-47da-872a-72ab373961fc
+		summarizeBy: none
+		sourceColumn: Library_Type
+
+	column Staff_Count
+		dataType: int64
+		lineageTag: 9fbfda2e-9ced-43ce-8656-c9dc76172010
+		summarizeBy: none
+		sourceColumn: Staff_Count
+
+	column Opening_Hour
+		dataType: string
+		lineageTag: c2d89745-d2ca-40a0-a351-d26a5638519f
+		summarizeBy: none
+		sourceColumn: Opening_Hour
+
+	column Closing_Hour
+		dataType: string
+		lineageTag: 74636b67-76d9-4d0e-abba-3a307cd3536c
+		summarizeBy: none
+		sourceColumn: Closing_Hour
+
+	partition Branches = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), null, true),
+				    Data = Source{[Item="Branches", Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Branch_ID", type text}, {"Branch_Name", type text}, {"City", type text}, {"Library_Type", type text}, {"Staff_Count", Int64.Type}, {"Opening_Hour", type text}, {"Closing_Hour", type text}})
+				in
+				    Typed
+

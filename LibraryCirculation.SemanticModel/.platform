@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LibraryCirculation"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e1660819-b938-4422-86ed-54bcdfebb6c8"
+  }
+}

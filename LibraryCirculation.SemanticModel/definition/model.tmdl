@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Books","Members","Loans","Fines","Reservations","Branches","Date","_Measures","DataFilePath","library_circulation_dataset"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Books
+ref table Members
+ref table Loans
+ref table Fines
+ref table Reservations
+ref table Branches
+ref table Date
+ref table _Measures
+ref table library_circulation_dataset
+

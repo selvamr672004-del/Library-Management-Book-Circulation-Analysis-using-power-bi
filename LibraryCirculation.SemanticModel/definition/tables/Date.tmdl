@@ -1,0 +1,61 @@
+table Date
+	lineageTag: c1979aee-ee5f-45ec-812b-a14ec5477053
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: 6aea40d5-580e-4aef-88d7-6b14b663d00c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: 17569dab-ee29-4739-be77-bf310cfcfb58
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: cec5050f-035a-4151-aaa6-90b3336ce8fe
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		lineageTag: 2cdb66e7-883a-47d1-80a3-a36a1690bded
+		summarizeBy: none
+		sourceColumn: Month No
+
+	column Month
+		dataType: string
+		lineageTag: 3d6fb2f9-ec49-490a-bd8a-9a33a97bad4d
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month No'
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 9513b4ce-317d-45a0-842b-1bf3e2758e38
+		summarizeBy: none
+		sourceColumn: Year Month
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Start = #date(2021, 1, 1),
+				    Days = List.Dates(Start, Duration.Days(#date(2027, 12, 31) - Start) + 1, #duration(1, 0, 0, 0)),
+				    T = Table.FromList(Days, Splitter.SplitByNothing(), type table [Date = date]),
+				    A = Table.AddColumn(T, "Year", each Date.Year([Date]), Int64.Type),
+				    B = Table.AddColumn(A, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    C = Table.AddColumn(B, "Month No", each Date.Month([Date]), Int64.Type),
+				    E = Table.AddColumn(C, "Month", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    F = Table.AddColumn(E, "Year Month", each Date.ToText([Date], "yyyy-MM"), type text)
+				in
+				    F
+

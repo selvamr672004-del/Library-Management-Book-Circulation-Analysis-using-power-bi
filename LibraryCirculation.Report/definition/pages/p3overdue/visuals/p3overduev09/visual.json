@@ -1,0 +1,182 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3overduev09",
+  "position": {
+    "x": 959.9400786467761,
+    "y": 660.09362711441236,
+    "z": 9,
+    "height": 390.447537606891,
+    "width": 918.95387304163285,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Members"
+                    }
+                  },
+                  "Property": "Member_ID"
+                }
+              },
+              "queryRef": "Members.Member_ID",
+              "nativeQueryRef": "Member_ID",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Members"
+                    }
+                  },
+                  "Property": "Member_Type"
+                }
+              },
+              "queryRef": "Members.Member_Type",
+              "nativeQueryRef": "Member_Type"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Loans"
+                }
+              },
+              "queryRef": "_Measures.Total Loans",
+              "nativeQueryRef": "Total Loans",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Fines Billed"
+                }
+              },
+              "queryRef": "_Measures.Fines Billed",
+              "nativeQueryRef": "Fines Billed"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Borrowing vs Fines by Member'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "66c14b601e120cbb132a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Members"
+              }
+            },
+            "Property": "Member_ID"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "848b78d0d0d8c6d30036",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Members"
+              }
+            },
+            "Property": "Member_Type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "03c68408e5420edb8c3b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Loans"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "1a619a78ebd22898c3c7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Fines Billed"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

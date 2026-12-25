@@ -1,0 +1,378 @@
+table library_circulation_dataset
+	lineageTag: 017d1071-ebf3-4c58-9d8f-4091dfdf6eeb
+
+	column LoanID
+		dataType: string
+		lineageTag: 2044f144-fda8-42f5-b4ee-650875d837a1
+		summarizeBy: none
+		sourceColumn: LoanID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BookID
+		dataType: string
+		lineageTag: dacce79b-960c-4087-8604-89b3f12ee7f8
+		summarizeBy: none
+		sourceColumn: BookID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MemberID
+		dataType: string
+		lineageTag: 0b89ed67-e4db-4a0d-b7b3-3117f1eef3c4
+		summarizeBy: none
+		sourceColumn: MemberID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: string
+		lineageTag: c0494fde-542a-4968-9821-c1746a59e8af
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c1169c90-ddad-47f7-a6b6-332d815c8605
+		summarizeBy: none
+		sourceColumn: IssueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f9fb691d-6aa3-46f8-bad0-5e235753130d
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01935d69-cee7-46f6-8dc1-4690c64e98c8
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 43229c8d-676b-42c3-af43-fd2cc5fa49c5
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column RenewalCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 92744c52-3054-48a9-99eb-6468240d4666
+		summarizeBy: sum
+		sourceColumn: RenewalCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssuedBy
+		dataType: string
+		lineageTag: 47d2a441-7a2a-44d5-8c69-986c4783de96
+		summarizeBy: none
+		sourceColumn: IssuedBy
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysOverdue
+		dataType: int64
+		formatString: 0
+		lineageTag: d7148051-c23a-4366-9350-2adabb306dcd
+		summarizeBy: sum
+		sourceColumn: DaysOverdue
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISBN
+		dataType: int64
+		formatString: 0
+		lineageTag: fe16c082-da3d-4887-9a86-ce10149bfebd
+		summarizeBy: sum
+		sourceColumn: ISBN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: c0abee99-7cbe-4de3-95cf-778b64b6b18b
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Author
+		dataType: string
+		lineageTag: 6a9b0d7b-d990-4a39-b1cb-2c8dc3c2a24b
+		summarizeBy: none
+		sourceColumn: Author
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genre
+		dataType: string
+		lineageTag: bc82d228-09f3-47fd-86e2-7052d8567816
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: e7b9dda4-0a36-4be2-bb21-f003be3a2510
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column Publisher
+		dataType: string
+		lineageTag: ab61fdec-d465-4e9f-8aaf-67aa41c40140
+		summarizeBy: none
+		sourceColumn: Publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	column PublicationYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e0981fc-e8db-46f6-863f-0aecf96ed43d
+		summarizeBy: sum
+		sourceColumn: PublicationYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pages
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f96f456-6423-4981-bb77-c5b0cc1e4c12
+		summarizeBy: sum
+		sourceColumn: Pages
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: double
+		lineageTag: 11889cfc-6015-451a-bc03-14ab404ba4ec
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CopiesOwned
+		dataType: int64
+		formatString: 0
+		lineageTag: f95579b7-4e8d-486d-bc07-080ffda5d5ef
+		summarizeBy: sum
+		sourceColumn: CopiesOwned
+
+		annotation SummarizationSetBy = Automatic
+
+	column BookBranchID
+		dataType: string
+		lineageTag: fa644ed0-9a9f-4e0c-8c2b-db2558f4249a
+		summarizeBy: none
+		sourceColumn: BookBranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MemberName
+		dataType: string
+		lineageTag: 057a7c43-d73b-41c6-b567-f0e2577b7144
+		summarizeBy: none
+		sourceColumn: MemberName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: a0e0b2a3-1d15-4ec5-812f-32a17092cc55
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: db5f38b5-d4c9-49a6-9bd7-07ed88248f9b
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column MemberType
+		dataType: string
+		lineageTag: 0238d7e9-8c04-407a-99ea-908338b761b1
+		summarizeBy: none
+		sourceColumn: MemberType
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoinDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cafae5da-eff5-41e1-b993-c0c4f6470c16
+		summarizeBy: none
+		sourceColumn: JoinDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HomeBranchID
+		dataType: string
+		lineageTag: 97f5cd8c-bf32-4532-a094-28f94c74c799
+		summarizeBy: none
+		sourceColumn: HomeBranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MembershipStatus
+		dataType: string
+		lineageTag: 523ce94f-3782-4918-92d9-34bdff569989
+		summarizeBy: none
+		sourceColumn: MembershipStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column MemberCity
+		dataType: string
+		lineageTag: 013a0385-080a-492d-961d-ae0cb45bc223
+		summarizeBy: none
+		sourceColumn: MemberCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchName
+		dataType: string
+		lineageTag: acf21920-1ab5-4e51-b542-0a258038ba5f
+		summarizeBy: none
+		sourceColumn: BranchName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchCity
+		dataType: string
+		lineageTag: e8a1b219-da2e-491a-b479-ec1282784c7e
+		summarizeBy: none
+		sourceColumn: BranchCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: ec187198-326f-4812-abbf-b97f0cc86670
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column FineID
+		dataType: string
+		lineageTag: 1cf68899-d5f0-474d-a78d-169ceed962b4
+		summarizeBy: none
+		sourceColumn: FineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FineType
+		dataType: string
+		lineageTag: 8b79d191-5c05-476e-86be-8f5c1a01f4b4
+		summarizeBy: none
+		sourceColumn: FineType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FineAmount
+		dataType: double
+		lineageTag: 107d3b9e-b07a-4c09-83b7-af9179903370
+		summarizeBy: sum
+		sourceColumn: FineAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaymentStatus
+		dataType: string
+		lineageTag: b32b104a-86b9-4d27-8bd3-c2931b803f07
+		summarizeBy: none
+		sourceColumn: PaymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b9797198-f3fc-4052-87b3-9908dfc3a9bb
+		summarizeBy: none
+		sourceColumn: PaymentDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PaymentMode
+		dataType: string
+		lineageTag: 5881e633-a13a-493d-b439-8a730cb7c18c
+		summarizeBy: none
+		sourceColumn: PaymentMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssueYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 65ab1c26-f99d-4123-94c7-5f3bac5ed680
+		summarizeBy: sum
+		sourceColumn: IssueYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssueMonth
+		dataType: string
+		lineageTag: 10885f41-2ffa-4fdb-a1c2-d6901aa832ec
+		summarizeBy: none
+		sourceColumn: IssueMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssueDayName
+		dataType: string
+		lineageTag: 5a0fa12e-a2f7-4c89-91c6-46d66a76b4c4
+		summarizeBy: none
+		sourceColumn: IssueDayName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition library_circulation_dataset = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Lenovo\Downloads\powerbi_project\powerbi_project\library_circulation_dataset.csv"),[Delimiter=",", Columns=42, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"LoanID", type text}, {"BookID", type text}, {"MemberID", type text}, {"BranchID", type text}, {"IssueDate", type date}, {"DueDate", type date}, {"ReturnDate", type date}, {"Status", type text}, {"RenewalCount", Int64.Type}, {"IssuedBy", type text}, {"DaysOverdue", Int64.Type}, {"ISBN", Int64.Type}, {"Title", type text}, {"Author", type text}, {"Genre", type text}, {"Language", type text}, {"Publisher", type text}, {"PublicationYear", Int64.Type}, {"Pages", Int64.Type}, {"Price", type number}, {"CopiesOwned", Int64.Type}, {"BookBranchID", type text}, {"MemberName", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"MemberType", type text}, {"JoinDate", type date}, {"HomeBranchID", type text}, {"MembershipStatus", type text}, {"MemberCity", type text}, {"BranchName", type text}, {"BranchCity", type text}, {"Region", type text}, {"FineID", type text}, {"FineType", type text}, {"FineAmount", type number}, {"PaymentStatus", type text}, {"PaymentDate", type date}, {"PaymentMode", type text}, {"IssueYear", Int64.Type}, {"IssueMonth", type text}, {"IssueDayName", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

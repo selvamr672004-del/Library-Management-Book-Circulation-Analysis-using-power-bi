@@ -1,0 +1,87 @@
+table Books
+	lineageTag: 3b459faf-a505-4cf4-a297-fcad9ee1a0ae
+
+	column Book_ID
+		dataType: string
+		isKey
+		lineageTag: cd451a1e-d33c-4a49-87a0-6ee47026dd24
+		summarizeBy: none
+		sourceColumn: Book_ID
+
+	column Book_Title
+		dataType: string
+		lineageTag: c42a56e5-b623-4526-bac3-a131dd29a3b7
+		summarizeBy: none
+		sourceColumn: Book_Title
+
+	column Author
+		dataType: string
+		lineageTag: 875436f5-fc6a-4c36-bde4-2586afd3ec40
+		summarizeBy: none
+		sourceColumn: Author
+
+	column Genre
+		dataType: string
+		lineageTag: 18771f55-b28c-491c-a3a5-02bc5a163565
+		summarizeBy: none
+		sourceColumn: Genre
+
+	column Publisher
+		dataType: string
+		lineageTag: d79d65b4-244c-42e5-b1c1-ea35b04e904e
+		summarizeBy: none
+		sourceColumn: Publisher
+
+	column Publication_Year
+		dataType: int64
+		lineageTag: bfd47258-e80f-4ba5-9a36-131477d91b2a
+		summarizeBy: none
+		sourceColumn: Publication_Year
+
+	column ISBN
+		dataType: string
+		lineageTag: 9156a9b4-acf3-4c6e-826a-87ba06266c5b
+		summarizeBy: none
+		sourceColumn: ISBN
+
+	column Branch_ID
+		dataType: string
+		lineageTag: a567a3d0-9625-45ea-94cd-ae259ae44e21
+		summarizeBy: none
+		sourceColumn: Branch_ID
+
+	column Copies_Available
+		dataType: int64
+		lineageTag: 85bb5705-5b75-47e5-8f83-cea1ba992f83
+		summarizeBy: none
+		sourceColumn: Copies_Available
+
+	column Total_Copies
+		dataType: int64
+		lineageTag: 272a4fbd-6d07-4675-babd-02774d569b43
+		summarizeBy: none
+		sourceColumn: Total_Copies
+
+	column Unit_Price_INR
+		dataType: double
+		lineageTag: 8791539a-be7f-4230-b492-270c2a13d24c
+		summarizeBy: none
+		sourceColumn: Unit_Price_INR
+
+	column Copies_Issued
+		dataType: int64
+		lineageTag: 2444ca03-484e-42c2-9407-5befe335e836
+		summarizeBy: none
+		sourceColumn: Copies_Issued
+
+	partition Books = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), null, true),
+				    Data = Source{[Item="Books", Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Book_ID", type text}, {"Book_Title", type text}, {"Author", type text}, {"Genre", type text}, {"Publisher", type text}, {"Publication_Year", Int64.Type}, {"ISBN", type text}, {"Branch_ID", type text}, {"Copies_Available", Int64.Type}, {"Total_Copies", Int64.Type}, {"Unit_Price_INR", type number}, {"Copies_Issued", Int64.Type}})
+				in
+				    Typed
+

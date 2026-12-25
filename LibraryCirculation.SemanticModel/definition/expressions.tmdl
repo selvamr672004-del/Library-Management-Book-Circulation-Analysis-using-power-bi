@@ -1,0 +1,5 @@
+expression DataFilePath = "C:\Users\Lenovo\Downloads\LibraryBI_v2\Data\Library_Management_Book_Circulation_Dataset.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 0a65c650-daaf-47e4-9a3e-53651b5ed941
+
+	annotation PBI_ResultType = Text
+

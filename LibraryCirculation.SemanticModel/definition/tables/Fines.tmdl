@@ -1,0 +1,54 @@
+table Fines
+	lineageTag: df568a00-b4b8-4b7e-898a-fffd59a8ce30
+
+	column Fine_ID
+		dataType: string
+		isKey
+		lineageTag: ac5ba8b6-940d-4c53-b437-fe6f311b88c9
+		summarizeBy: none
+		sourceColumn: Fine_ID
+
+	column Loan_ID
+		dataType: string
+		lineageTag: 6ccd933d-0e80-4e6c-81db-bdae39ede113
+		summarizeBy: none
+		sourceColumn: Loan_ID
+
+	column Member_ID
+		dataType: string
+		lineageTag: 638011ff-1fb0-46d1-8160-2840b5c1f1af
+		summarizeBy: none
+		sourceColumn: Member_ID
+
+	column Fine_INR
+		dataType: int64
+		lineageTag: 885ecb89-b9a2-41f2-8ecc-657a1050b996
+		summarizeBy: none
+		sourceColumn: Fine_INR
+
+	column Payment_Status
+		dataType: string
+		lineageTag: 4125d9ce-09bb-4ea8-998f-69d8f33e8585
+		summarizeBy: none
+		sourceColumn: Payment_Status
+
+	column Payment_Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: c6eb89a4-94a9-49ba-b41f-36947cfba0fd
+		summarizeBy: none
+		sourceColumn: Payment_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Fines = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), null, true),
+				    Data = Source{[Item="Fine_Payments", Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Fine_ID", type text}, {"Loan_ID", type text}, {"Member_ID", type text}, {"Fine_INR", Int64.Type}, {"Payment_Status", type text}, {"Payment_Date", type date}})
+				in
+				    Typed
+

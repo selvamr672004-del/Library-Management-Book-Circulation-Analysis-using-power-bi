@@ -1,0 +1,19 @@
+{
+  "name": "Custom",
+  "textClasses": {
+    "title": {
+      "color": "#000000"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "dropShadow": [
+          {
+            "show": true
+          }
+        ]
+      }
+    }
+  }
+}

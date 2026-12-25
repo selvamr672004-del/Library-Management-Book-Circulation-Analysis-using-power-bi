@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p1overviewv05",
+  "position": {
+    "x": 880,
+    "y": 130,
+    "z": 5,
+    "width": 260,
+    "height": 130,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Late Return %"
+                }
+              },
+              "queryRef": "_Measures.Late Return %",
+              "nativeQueryRef": "Late Return %"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

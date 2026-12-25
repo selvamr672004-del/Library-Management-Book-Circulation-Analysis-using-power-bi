@@ -1,0 +1,54 @@
+table Reservations
+	lineageTag: e68e8859-318e-4fde-b8bb-e068276e9390
+
+	column Reservation_ID
+		dataType: string
+		isKey
+		lineageTag: 2e3f159a-316a-437f-a2d6-45526604815f
+		summarizeBy: none
+		sourceColumn: Reservation_ID
+
+	column Book_ID
+		dataType: string
+		lineageTag: dbab3049-b4a7-4229-af66-30ec2ab873a5
+		summarizeBy: none
+		sourceColumn: Book_ID
+
+	column Member_ID
+		dataType: string
+		lineageTag: 6cc2be85-b645-47c1-b1d2-5d2d6fd780af
+		summarizeBy: none
+		sourceColumn: Member_ID
+
+	column Reservation_Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: db5cbf54-cbf0-446f-85dd-4b873c41419d
+		summarizeBy: none
+		sourceColumn: Reservation_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Reservation_Status
+		dataType: string
+		lineageTag: 8c9534a9-dd32-4a7b-a070-6539da8c9ce0
+		summarizeBy: none
+		sourceColumn: Reservation_Status
+
+	column Queue_Position
+		dataType: int64
+		lineageTag: f4a4456b-5e02-46e9-8b79-1b250d277a86
+		summarizeBy: none
+		sourceColumn: Queue_Position
+
+	partition Reservations = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), null, true),
+				    Data = Source{[Item="Reservations", Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Reservation_ID", type text}, {"Book_ID", type text}, {"Member_ID", type text}, {"Reservation_Date", type date}, {"Reservation_Status", type text}, {"Queue_Position", Int64.Type}})
+				in
+				    Typed
+

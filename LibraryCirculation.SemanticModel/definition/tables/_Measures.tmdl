@@ -1,0 +1,164 @@
+table _Measures
+	lineageTag: aef29454-720b-4931-a90c-683b14729f5d
+
+	measure 'Total Loans' = COUNTROWS(Loans)
+		formatString: #,0
+		displayFolder: Circulation
+		lineageTag: 4197b8a1-b46e-4985-9771-94cf0078212c
+
+	measure 'Active Members' = DISTINCTCOUNT(Loans[Member_ID])
+		formatString: #,0
+		displayFolder: Members
+		lineageTag: 0087ef0e-95b0-4043-8241-a917e2bd800f
+
+	measure 'Total Members' = COUNTROWS(Members)
+		formatString: #,0
+		displayFolder: Members
+		lineageTag: a1d7ad06-5fdd-4195-b5a3-fc4517abd129
+
+	measure 'Active Status Members' = CALCULATE([Total Members], Members[Membership_Status] = "Active")
+		formatString: #,0
+		displayFolder: Members
+		lineageTag: 415ba09b-4062-4abd-948a-147e0c078087
+
+	measure 'Loans per Borrower' = DIVIDE([Total Loans], [Active Members])
+		formatString: 0.0
+		displayFolder: Members
+		lineageTag: 331eedfe-6ce5-4121-bd60-36ff746c6013
+
+	measure 'Open Loans' = CALCULATE([Total Loans], Loans[Loan_Status] IN {"Issued", "Overdue"})
+		formatString: #,0
+		displayFolder: Circulation
+		lineageTag: cf8a5c12-29db-4bcd-b90f-de8c995c6ab4
+
+	measure 'Overdue Loans' = CALCULATE([Total Loans], Loans[Loan_Status] = "Overdue")
+		formatString: #,0
+		displayFolder: Circulation
+		lineageTag: 6d467187-fd03-4096-893a-3ac9686b8038
+
+	measure 'Returned Loans' = CALCULATE([Total Loans], Loans[Loan_Status] IN {"Returned On Time", "Returned Late"})
+		formatString: #,0
+		displayFolder: Circulation
+		lineageTag: 37090845-3af3-49a8-9517-81dd6e522ab6
+
+	measure 'Late Return %' = DIVIDE(CALCULATE([Total Loans], Loans[Loan_Status] = "Returned Late"), [Returned Loans])
+		formatString: 0.0%
+		displayFolder: Circulation
+		lineageTag: 908efd21-2487-42ae-81bd-ba0885d7e839
+
+	measure 'Overdue %' = DIVIDE([Overdue Loans], [Total Loans])
+		formatString: 0.0%
+		displayFolder: Circulation
+		lineageTag: 78eb4f72-a7b8-4efa-a90a-7a644a2c67ca
+
+	measure 'Avg Days Late (Returned Late)' = CALCULATE(AVERAGE(Loans[Late_Days]), Loans[Loan_Status] = "Returned Late")
+		formatString: 0.0
+		displayFolder: Circulation
+		lineageTag: 79792752-8d38-4ae7-86a2-20bf3c34da1b
+
+	measure 'Loans PY' = CALCULATE([Total Loans], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: Circulation
+		lineageTag: 872227d9-e794-4259-b07b-a8a7bba0f6fc
+
+	measure 'Loans YoY %' = DIVIDE([Total Loans] - [Loans PY], [Loans PY])
+		formatString: 0.0%
+		displayFolder: Circulation
+		lineageTag: 29ef7d2d-97b5-43e1-99e3-1cf70b5236a6
+
+	measure 'Total Titles' = COUNTROWS(Books)
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 1feb5678-7139-4cb3-ac28-2d9f3b5ef8df
+
+	measure 'Total Copies' = SUM(Books[Total_Copies])
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 0552312d-fcb1-4d1f-b040-71b0388ac15b
+
+	measure 'Available Copies' = SUM(Books[Copies_Available])
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: 741dc0c6-5462-4fc2-93d7-c8bc2ceab879
+
+	measure 'Utilisation %' = DIVIDE(SUM(Books[Copies_Issued]), [Total Copies])
+		formatString: 0.0%
+		displayFolder: Inventory
+		lineageTag: 19796759-b31d-409a-a830-c9b673dadbe7
+
+	measure 'Out of Stock Titles' = CALCULATE([Total Titles], Books[Copies_Available] = 0)
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: ef5bf8a6-d0c0-403e-a6ee-b653b37e8256
+
+	measure 'Collection Value' = SUMX(Books, Books[Total_Copies] * Books[Unit_Price_INR])
+		formatString: "₹"#,0
+		displayFolder: Inventory
+		lineageTag: b400da5f-9424-4f66-bcea-7d27cc8c0703
+
+	measure 'Copies Held by Branch' = CALCULATE([Total Copies], USERELATIONSHIP(Books[Branch_ID], Branches[Branch_ID]))
+		formatString: #,0
+		displayFolder: Inventory
+		lineageTag: c34790f3-a6b9-4759-ab30-1a1c4bd678a0
+
+	measure 'Fines Billed' = SUM(Fines[Fine_INR])
+		formatString: "₹"#,0
+		displayFolder: Fines
+		lineageTag: 788858b4-1d05-430d-be2b-84cf8f17ae0d
+
+	measure 'Fines Collected' = CALCULATE([Fines Billed], Fines[Payment_Status] = "Paid")
+		formatString: "₹"#,0
+		displayFolder: Fines
+		lineageTag: d6903abd-4c02-4783-bfa1-c42898e95deb
+
+	measure 'Fines Pending' = CALCULATE([Fines Billed], Fines[Payment_Status] = "Pending")
+		formatString: "₹"#,0
+		displayFolder: Fines
+		lineageTag: 023f10e1-db2a-4176-9d04-a0e4cdf0123c
+
+	measure 'Fines Waived' = CALCULATE([Fines Billed], Fines[Payment_Status] = "Waived")
+		formatString: "₹"#,0
+		displayFolder: Fines
+		lineageTag: a400a0ac-2e7d-459f-b2c8-c73ea66cc852
+
+	measure 'Collection Rate %' = DIVIDE([Fines Collected], [Fines Billed] - [Fines Waived])
+		formatString: 0.0%
+		displayFolder: Fines
+		lineageTag: 7ed82052-2574-40e2-84f6-d79bf0c57407
+
+	measure 'Total Reservations' = COUNTROWS(Reservations)
+		formatString: #,0
+		displayFolder: Reservations
+		lineageTag: 07447863-fc05-4b60-9139-e3a06dfef37f
+
+	measure 'Waiting Reservations' = CALCULATE([Total Reservations], Reservations[Reservation_Status] = "Waiting")
+		formatString: #,0
+		displayFolder: Reservations
+		lineageTag: 5361ad10-0fbf-4279-8587-0424b0213dd0
+
+	measure 'Fulfilment %' = DIVIDE(CALCULATE([Total Reservations], Reservations[Reservation_Status] = "Fulfilled"), [Total Reservations])
+		formatString: 0.0%
+		displayFolder: Reservations
+		lineageTag: d12edb32-921b-45c9-9f77-d70d06d0ea36
+
+	measure 'Avg Queue Position' = AVERAGE(Reservations[Queue_Position])
+		formatString: 0.0
+		displayFolder: Reservations
+		lineageTag: cc5f1dbf-5a7f-459b-ac14-c615bf37af15
+
+	measure 'Loans per Staff' = DIVIDE([Total Loans], SUM(Branches[Staff_Count]))
+		formatString: 0.0
+		displayFolder: Branches
+		lineageTag: 7994b162-966d-492d-8a2e-cd1bdc111463
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 0792c721-7e35-41ae-9248-2575a9288008
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+

@@ -1,0 +1,105 @@
+table Loans
+	lineageTag: 450cecb1-318a-4b9b-b302-8ccedbbdf404
+
+	column Loan_ID
+		dataType: string
+		isKey
+		lineageTag: 59b0dcbb-98bf-4662-8fb6-9b72d9a80c13
+		summarizeBy: none
+		sourceColumn: Loan_ID
+
+	column Book_ID
+		dataType: string
+		lineageTag: beb09331-2714-422c-a82c-eec7c5971826
+		summarizeBy: none
+		sourceColumn: Book_ID
+
+	column Member_ID
+		dataType: string
+		lineageTag: ab33b836-351f-4373-b1e0-49db08c50d13
+		summarizeBy: none
+		sourceColumn: Member_ID
+
+	column Issue_Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: d0ec360f-1bd0-4d7f-87cf-664cee475aa4
+		summarizeBy: none
+		sourceColumn: Issue_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Due_Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 2868a2c7-6304-4503-b405-4a85260064b1
+		summarizeBy: none
+		sourceColumn: Due_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Return_Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 46a088dc-243f-4a2e-82d7-c5b11127e250
+		summarizeBy: none
+		sourceColumn: Return_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Loan_Period_Days
+		dataType: int64
+		lineageTag: e146d483-d620-42fb-9681-46c0bab8f26c
+		summarizeBy: none
+		sourceColumn: Loan_Period_Days
+
+	column Loan_Status
+		dataType: string
+		lineageTag: 5c069b19-efbd-4470-a5a7-7c9d42b742b5
+		summarizeBy: none
+		sourceColumn: Loan_Status
+
+	column Late_Days
+		dataType: int64
+		lineageTag: 7ce61f06-153c-4d64-b5a2-d61c6009d552
+		summarizeBy: none
+		sourceColumn: Late_Days
+
+	column Fine_INR
+		dataType: int64
+		lineageTag: b2a9ac33-fd5e-4d58-ade8-dcaf9bdd2759
+		summarizeBy: none
+		sourceColumn: Fine_INR
+
+	column Branch_ID
+		dataType: string
+		lineageTag: bb5f5f05-9cbf-49a9-bd3c-42e31b43cf6a
+		summarizeBy: none
+		sourceColumn: Branch_ID
+
+	column 'Issued Before Join' = IF(Loans[Issue_Date] < RELATED(Members[Join_Date]), "Yes", "No")
+		dataType: string
+		lineageTag: 524488a6-4c2e-4583-9609-b37352de734d
+		summarizeBy: none
+
+	column 'Cross Branch' = IF(Loans[Branch_ID] <> RELATED(Books[Branch_ID]), "Yes", "No")
+		dataType: string
+		lineageTag: c6a3cb3c-4801-471a-ac9a-19dfb2244624
+		summarizeBy: none
+
+	column 'Late Days Band' = SWITCH(TRUE(), Loans[Late_Days] = 0, "0. Not late", Loans[Late_Days] <= 7, "1. 1-7 days", Loans[Late_Days] <= 20, "2. 8-20 days", Loans[Late_Days] <= 90, "3. 21-90 days", "4. Over 90 days")
+		dataType: string
+		lineageTag: 04a3bbe5-1623-4b6c-b148-4cf6665d18d0
+		summarizeBy: none
+
+	partition Loans = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), null, true),
+				    Data = Source{[Item="Loan_Transactions", Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Loan_ID", type text}, {"Book_ID", type text}, {"Member_ID", type text}, {"Issue_Date", type date}, {"Due_Date", type date}, {"Return_Date", type date}, {"Loan_Period_Days", Int64.Type}, {"Loan_Status", type text}, {"Late_Days", Int64.Type}, {"Fine_INR", Int64.Type}, {"Branch_ID", type text}})
+				in
+				    Typed
+

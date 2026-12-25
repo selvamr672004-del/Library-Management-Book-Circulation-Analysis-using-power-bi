@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3overduev05",
+  "position": {
+    "x": 640,
+    "y": 130,
+    "z": 5,
+    "width": 280,
+    "height": 100,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Overdue Loans"
+                }
+              },
+              "queryRef": "_Measures.Overdue Loans",
+              "nativeQueryRef": "Overdue Loans"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

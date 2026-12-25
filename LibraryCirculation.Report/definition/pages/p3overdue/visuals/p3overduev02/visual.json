@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3overduev02",
+  "position": {
+    "x": 1378.4308095624494,
+    "y": 125.11578553148992,
+    "z": 2,
+    "height": 500,
+    "width": 500,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Members"
+                    }
+                  },
+                  "Property": "Member_ID"
+                }
+              },
+              "queryRef": "Members.Member_ID",
+              "nativeQueryRef": "Member_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Members"
+                    }
+                  },
+                  "Property": "Member_Name"
+                }
+              },
+              "queryRef": "Members.Member_Name",
+              "nativeQueryRef": "Member_Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Members"
+                    }
+                  },
+                  "Property": "Member_Type"
+                }
+              },
+              "queryRef": "Members.Member_Type",
+              "nativeQueryRef": "Member_Type"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Overdue Loans"
+                }
+              },
+              "queryRef": "_Measures.Overdue Loans",
+              "nativeQueryRef": "Overdue Loans"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Members with Overdue Loans'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "dfacd8d86b6ed0064776",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Members"
+              }
+            },
+            "Property": "Member_ID"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "02d5dd3b58a084590330",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Members"
+              }
+            },
+            "Property": "Member_Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8cab9300732d4109302d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Members"
+              }
+            },
+            "Property": "Member_Type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "79cc06c0b7501665d7c0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Overdue Loans"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

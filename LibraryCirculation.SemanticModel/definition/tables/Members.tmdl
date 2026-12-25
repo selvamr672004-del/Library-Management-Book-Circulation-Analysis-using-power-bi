@@ -1,0 +1,96 @@
+table Members
+	lineageTag: 901a5e03-fb4a-44e8-9e73-ac0d514ce234
+
+	column Member_ID
+		dataType: string
+		isKey
+		lineageTag: a95dcc6b-2026-49d5-ac20-7b1ac1531bfc
+		summarizeBy: none
+		sourceColumn: Member_ID
+
+	column Member_Name
+		dataType: string
+		lineageTag: da7bd830-5d9c-4e35-94cc-c2ea4e5312b0
+		summarizeBy: none
+		sourceColumn: Member_Name
+
+	column Member_Type
+		dataType: string
+		lineageTag: fa7e1a19-deef-4b8f-b608-1266eb0ac303
+		summarizeBy: none
+		sourceColumn: Member_Type
+
+	column Gender
+		dataType: string
+		lineageTag: 7dc425f0-230b-44d6-8d5c-f7f9a77f6329
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Age
+		dataType: int64
+		lineageTag: 9979ec67-19e4-44c9-b042-923ab0cf3b93
+		summarizeBy: none
+		sourceColumn: Age
+
+	column City
+		dataType: string
+		lineageTag: dfae826f-ca67-40dc-a90f-6a47682c2526
+		summarizeBy: none
+		sourceColumn: City
+
+	column Join_Date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: f9f6cd96-896e-450d-8317-631fb5edaa78
+		summarizeBy: none
+		sourceColumn: Join_Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Membership_Status
+		dataType: string
+		lineageTag: 8fd3363f-fe86-4fc3-a38c-df8fb66f4b61
+		summarizeBy: none
+		sourceColumn: Membership_Status
+
+	column Branch_ID
+		dataType: string
+		lineageTag: dcec6f34-0af2-4faf-b8f9-f9c95ad9c480
+		summarizeBy: none
+		sourceColumn: Branch_ID
+
+	column 'Map Location'
+		dataType: string
+		lineageTag: 5cd89372-5588-4b0d-b61b-9aad942b15c7
+		dataCategory: Place
+		summarizeBy: none
+		sourceColumn: Map Location
+
+	column 'Age Group'
+		dataType: string
+		lineageTag: 9468453e-e33f-4947-8dde-2d7f7730ea7e
+		summarizeBy: none
+		sourceColumn: Age Group
+		sortByColumn: 'Age Sort'
+
+	column 'Age Sort'
+		dataType: int64
+		isHidden
+		lineageTag: 919b37f8-e20d-4415-bea8-98c6ad752f18
+		summarizeBy: none
+		sourceColumn: Age Sort
+
+	partition Members = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), null, true),
+				    Data = Source{[Item="Members", Kind="Sheet"]}[Data],
+				    Headers = Table.PromoteHeaders(Data, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Member_ID", type text}, {"Member_Name", type text}, {"Member_Type", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"City", type text}, {"Join_Date", type date}, {"Membership_Status", type text}, {"Branch_ID", type text}}),
+				    AgeGroup = Table.AddColumn(Typed, "Age Group", each if [Age] < 18 then "Under 18" else if [Age] <= 25 then "18-25" else if [Age] <= 40 then "26-40" else if [Age] <= 60 then "41-60" else "60+", type text),
+				    AgeSort = Table.AddColumn(AgeGroup, "Age Sort", each if [Age] < 18 then 1 else if [Age] <= 25 then 2 else if [Age] <= 40 then 3 else if [Age] <= 60 then 4 else 5, Int64.Type),
+				    Place = Table.AddColumn(AgeSort, "Map Location", each [City] & ", Tamil Nadu, India", type text)
+				in
+				    Place
+
